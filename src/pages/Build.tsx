@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import Logo from "../components/Logo";
 import GeneratedPreview from "../components/ide/GeneratedPreview";
 import CodeView from "../components/ide/CodeView";
+import { useAuth } from "../auth/AuthContext";
 
 type Msg = { role: "user" | "assistant"; text: string; steps?: string[] };
 
@@ -24,7 +25,14 @@ const deviceWidths: Record<Device, string> = {
 
 export default function Build() {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const initialPrompt = params.get("prompt") || "a beautiful landing page";
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   const initialMessages = (text: string): Msg[] => [
     { role: "user", text },
@@ -130,6 +138,22 @@ export default function Build() {
           )}
           <button className="btn-ghost h-8 px-3 py-0 text-xs">Share</button>
           <button className="btn-dark h-8 px-3 py-0 text-xs">Publish</button>
+          {user && (
+            <div className="flex items-center gap-2 pl-1">
+              <span
+                className="flex h-7 w-7 items-center justify-center rounded-full gradient-blob text-[11px] font-semibold text-white"
+                title={user.email}
+              >
+                {user.name.charAt(0)}
+              </span>
+              <button
+                onClick={handleLogout}
+                className="text-xs font-medium text-muted transition hover:text-ink"
+              >
+                Log out
+              </button>
+            </div>
+          )}
         </div>
       </header>
 

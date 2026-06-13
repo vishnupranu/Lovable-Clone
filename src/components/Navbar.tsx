@@ -81,8 +81,8 @@ export default function Navbar() {
           </nav>
         </div>
         <div className="hidden items-center gap-2 lg:flex">
-          <Link to="/build" className="btn-ghost">Log in</Link>
-          <Link to="/build" className="btn-dark">Get started</Link>
+          <Link to="/login" className="btn-ghost">Log in</Link>
+          <Link to="/login" className="btn-dark">Get started</Link>
         </div>
         <button
           type="button"
@@ -117,8 +117,8 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="mt-2 flex gap-2">
-              <Link to="/build" className="btn-ghost flex-1" onClick={() => setMobile(false)}>Log in</Link>
-              <Link to="/build" className="btn-dark flex-1" onClick={() => setMobile(false)}>Get started</Link>
+              <Link to="/login" className="btn-ghost flex-1" onClick={() => setMobile(false)}>Log in</Link>
+              <Link to="/login" className="btn-dark flex-1" onClick={() => setMobile(false)}>Get started</Link>
             </div>
           </div>
         </div>
