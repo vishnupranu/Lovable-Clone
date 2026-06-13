@@ -1,0 +1,3 @@
+# Lovable Clone
+
+Initializing repository.
