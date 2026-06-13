@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-black/80;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-cream;
+  }
+  .nav-link {
+    @apply text-sm font-medium text-ink/80 transition hover:text-ink;
+  }
+}
+
+/* Lovable signature hero gradient */
+.hero-gradient {
+  background:
+    radial-gradient(120% 120% at 50% -10%, #ffffff 0%, #cdd7ff 26%, #f0a6e0 55%, #ff5fa2 72%, #ff8a3d 100%);
+}
+
+.gradient-blob {
+  background: linear-gradient(135deg, #a78bfa 0%, #f472b6 45%, #fb7185 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #fb923c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* hide scrollbar utility for marquees */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
